@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "カートリッジ",
+  "version": "0.1.0",
+  "description": "アビスガイド（https://www.takeshobo.co.jp/sp/made-in-abyss/abyss_guide/index.html）の上昇負荷を無効化するプラグイン",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "カートリッジ: 裏の表示切り替え",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.takeshobo.co.jp/sp/made-in-abyss/abyss_guide/*"],
+      "js": ["main-world.js"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.takeshobo.co.jp/sp/made-in-abyss/abyss_guide/*"],
+      "js": ["isolated-bridge.js"],
+      "world": "ISOLATED",
+      "run_at": "document_idle"
+    }
+  ]
+}
